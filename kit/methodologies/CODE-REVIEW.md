@@ -1,9 +1,9 @@
 # Code Review
 
-**Version:** 2.11.2
+**Version:** 2.12.0
 **Status:** Public Domain
 **Authors:** Claude (Sonnet 5) + Human
-**Date:** 2026-12-15
+**Date:** 2026-12-19
 **License:** CC0 1.0 Universal (Public Domain Dedication)
 
 ---
@@ -201,7 +201,7 @@ record at push scores the diff as it stands then, after fixes.
 | Design and placement | Each piece sits in the layer that owns its concern; state lives exactly as long, and is visible to exactly whom, it should | Logic in the wrong layer; state kept past the request that made it, or visible to callers who should not see it | `ARCHITECTURAL-CONSTRAINTS.md` §3.4 State That Outlives the Request, §3.3 One reason to change |
 | Simplicity | The smallest change that does the job; nothing speculative | An abstraction with one caller, an option nobody asked for, a framework where a function would do | `ARCHITECTURAL-CONSTRAINTS.md` §3.5 One Rule, One Place |
 | Reuse | Existing code used; each rule written once | A second copy of logic that already exists, so two places now have to be kept in step | `ARCHITECTURAL-CONSTRAINTS.md` §3.5 One Rule, One Place |
-| Conventions | Reads like the code around it — naming, error style, layout, the repo's idioms | A new local dialect; a pattern the repo has moved away from; a structural change with its diagram left stale; a spec changed with its companion left at the old version; a name in code, tests or messages that is not the spec glossary's word for that thing | The project's agent instructions file; `DOMAIN-MODELING.md` §2 The Glossary; `DIAGRAMS.md`; `SPEC-FORMATTING.md` §2.6 The Companion for Human Readers; `ARCHITECTURAL-CONSTRAINTS.md` §3.6 Names and Why-Comments; this document §5 Diagrams Are Part of the Diff and §7 The Change-Request Description Is Part of the Diff |
+| Conventions | Reads like the code around it — naming, error style, layout, the repo's idioms | A new local dialect; a pattern the repo has moved away from; a structural change with its diagram left stale; a spec changed with its companion left at the old version; a name in code, tests or messages that is not the spec glossary's word for that thing; an approval, grant or attestation step the kit does not list (`LIFECYCLE.md` Abstract) | The project's agent instructions file; `DOMAIN-MODELING.md` §2 The Glossary; `DIAGRAMS.md`; `SPEC-FORMATTING.md` §2.6 The Companion for Human Readers; `ARCHITECTURAL-CONSTRAINTS.md` §3.6 Names and Why-Comments; this document §5 Diagrams Are Part of the Diff and §7 The Change-Request Description Is Part of the Diff |
 | Tests | Every changed behaviour has a test that goes red when its logic is removed or inverted, and each scenario the change touches has its test, seen failing | The point of the change has no test that can fail; a scenario with no test; tests that check a mock or compare text instead of behaviour | `BEHAVIOR-SCENARIOS.md` §7; `AGENT-TDD.md` §3.1.2 From Scenarios to Specification Tests; `AGENT-TDD.md` §2.4 The Evidential Test, §2.5 A Test Nobody Has Seen Fail, §3.1.1 Edge-Case Classes, §4.1 Coverage Theater, §4.2 Mock Everything, §4.5 Unverified Snapshots |
 | Performance and resources | No cost that grows with input the change does not bound; every resource released on every path; within the spec's targets | A query or remote call inside a loop; a list with no limit; a whole dataset loaded to filter it in memory; a connection or handle not released on the error path; an unbounded queue or cache; a paid call with no budget | `QUALITY-ATTRIBUTES.md` §4 Performance and Algorithmic Complexity (§4.2 rules 1 and 2 are this row's former text, unchanged in strength: a call added to a hot path is named in the review record, §3; a Limit-class test, `AGENT-TDD.md` §3.1.1 Edge-Case Classes, is the evidence a bound is enforced), §5 Resources and Cost |
 | Security and privacy | Who may call a component is decided and checked where the data lives, bounded at the boundary, scoped to the caller; each mitigation the spec's threat model names is in place and its abuse scenario is tested | A gate that fails open; authorisation only in the UI; a secret or personal data in a log line; a query or command built from untrusted input; a new dependency not confirmed; a security check weakened to pass | `SECURITY.md` §4 Secure Defaults (rules 1 to 6 are scored in this row; rules 1 to 5 are its former text, unchanged in strength), §5 Privacy, §6 Dependencies and Supply Chain, §7 Abuse Scenarios, §9 Agent Conduct. Scored against the spec's threat model and data inventory (`SPEC-FORMATTING.md` §2.7). |
@@ -389,3 +389,4 @@ This document is released into the public domain under CC0 1.0 Universal.
 | 2.11.0 | 2026-12-15 | Use a combined Minor record and durable evidence links. |
 | 2.11.1 | 2026-12-15 | Apply scoring only to Standard and Critical and specify Minor finding resolution. |
 | 2.11.2 | 2026-12-15 | Align scope, security review and revision binding with the lifecycle. |
+| 2.12.0 | 2026-12-19 | Conventions: an approval, grant or attestation step the kit does not list is a finding. |

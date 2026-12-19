@@ -1,9 +1,9 @@
 # Security and Privacy
 
-**Version:** 1.3.1
+**Version:** 1.4.0
 **Status:** Public Domain
 **Authors:** Claude + Human
-**Date:** 2026-12-15
+**Date:** 2026-12-19
 **License:** CC0 1.0 Universal (Public Domain Dedication)
 
 ---
@@ -77,7 +77,9 @@ Critical requires the full model. Each trigger below requires at least Standard 
 - authenticates or authorises anyone;
 - handles secrets or personal data;
 - runs code, commands, queries or markup built from input;
-- gives an AI model data, tools or the power to act;
+- gives an AI model data, tools or the power to act, unless, wherever the change reaches, the model
+  runs only offline on synthetic or public data with no credentials it can reach, no network and no
+  write access beyond a scratch sandbox, and spends nothing (that case answers §2.1);
 - adds, replaces, updates or removes a dependency, including lockfile changes;
 - changes permissions, authentication, cryptography, build, CI or deployment configuration.
 
@@ -157,7 +159,8 @@ states it in its threat model as a residual risk (§8).
    That Outlives the Request).
 4. **Secrets and personal data never reach a log line.**
 5. **A gate fails closed, and a must-fail probe shows that it does** (`MEASUREMENT-INTEGRITY.md` §2.1
-   Can it fail? — the must-fail probe).
+   Can it fail? — the must-fail probe). A layout check that touches no identity, secrets, spend or
+   isolation reports and continues (`MEASUREMENT-INTEGRITY.md` §2.4).
 6. **No query, command, path, identifier or markup is built by joining strings with untrusted input.**
    Use the parameterised form the platform provides. A path or an identifier (a table or column name)
    has no parameterised form, and escaping does not stop path traversal. For these, allow only values
@@ -206,6 +209,12 @@ changes.
 2. **Keep it only as long as the inventory says, then delete it**, and test the deletion as behaviour.
 3. **Real personal data never goes into fixtures, test data, examples or prompts sent to an outside
    service**, unless the spec says so and the human lead ruled it at S1 (`LIFECYCLE.md`).
+   This rule restricts personal data. Data of kind **public** (§5.1) and synthetic data made without
+   real records need no ruling to reach an outside service; anything derived from real personal data
+   stays under this rule. Data of kind **internal** goes to an outside service only if Approved
+   processors (`ADOPTING.md` §2) lists that service for it, or the spec or a run authorization names the
+   recipient. Approved processors records the services, accounts, data classes and retention the human
+   lead accepted, and never lists personal data.
 4. **Personal data is scoped like any other data** (§4 rule 3): a user sees their own, and an
    administrator sees what their role needs.
 5. **Legal obligations belong to the project.** A project subject to a privacy law, a contract or an
@@ -266,11 +275,14 @@ Ph2-AC4: Instructions in a retrieved document do not widen the assistant's reach
 ## 8. Residual Risk
 
 A threat the design does not fully remove is a **residual risk**. Each one is an open question in the
-spec, asked on its own, with the agent's recommendation: accept it, reduce it, or change the design.
+spec, separately answerable (a bundled reply never accepts one, `LIFECYCLE.md` §3 S1), with the agent's recommendation: accept it, reduce it, or change the design.
 
-- **Only the human lead accepts a residual risk**, at S1 (`LIFECYCLE.md`). An agent never accepts one,
+- **Only the human lead accepts a residual risk**, at S1 or in advance (`LIFECYCLE.md` §1). An agent never accepts one,
   and silence is not acceptance.
 - **The accepted risk stays in the spec**, with the ruling and its date, so the next change can see it.
+- **A risk inside a class the human lead accepted in advance** (a standing approval, `LIFECYCLE.md`
+  §1) is recorded with that approval and disclosed in the companion or combined record, only if its
+  assets, actors and impact are no wider than the approval names. Otherwise it is asked.
 - **A risk found later is a spec update** (`SPEC-DRIVEN-DEVELOPMENT.md` §2.2 When to Stop and Update),
   asked of the human lead the same way.
 - **The spec's companion names each residual risk in plain words** and leaves out any detail that
@@ -352,3 +364,4 @@ This document is released into the public domain under CC0 1.0 Universal.
 | 1.2.0 | 2026-12-13 | §4 rule 6 adds identifiers and paths, with allowlist or canonicalise-and-check-root, and says escaping does not stop traversal; rules 1 to 6 are scored at review; the §2.3 scaling table never lowers §2.2; the Security standard, Data obligations and Data inventory slots are named. |
 | 1.3.0 | 2026-12-15 | Screen Minor changes and use scoped access references. |
 | 1.3.1 | 2026-12-15 | Exclude full-model triggers from Minor regardless of patch size. |
+| 1.4.0 | 2026-12-19 | The AI-model trigger exempts only offline, credential-free, network-free, sandboxed, no-spend runs on synthetic or public data; §4 rule 5 lets layout-only checks report; §5.2 rule 3 restricts personal data, sends internal data only to a listed or named recipient, and Approved processors never lists personal data; the AI-model exemption holds only wherever the change reaches; risks accepted in advance are disclosed only within the approved scope; a bundled reply never accepts a risk. |

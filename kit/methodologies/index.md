@@ -34,6 +34,8 @@ S0 to S4 are the sign-offs: named humans authorize work (S0), approve intent (S1
 visible choices (S2), approve real interface evidence (S3) and approve the exact revision
 for merge (S4). Approval covers the head, base and tested result tree. A separately
 authorized non-agent service may execute the merge. A human must authorize release separately.
+A human may approve a bounded class of actions once ([standing approvals](LIFECYCLE.md#1-roles)).
+Evaluation and operations [runs](LIFECYCLE.md#release-authority) need a run authorization, not a spec.
 
 For a small reversible correction see the [Minor record](ADOPTING.md#6-minor-change-record-and-worked-example).
 For a permission change see the [Critical example](ADOPTING.md#7-critical-worked-example).

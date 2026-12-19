@@ -1,9 +1,9 @@
 # Specification Formatting Standards
 
-**Version:** 2.10.0
+**Version:** 2.11.0
 **Status:** Public Domain
 **Authors:** Claude (Opus 4.5) + Human
-**Date:** 2026-12-15
+**Date:** 2026-12-19
 **License:** CC0 1.0 Universal (Public Domain Dedication)
 
 ---
@@ -102,10 +102,10 @@ Specs should:
 |--------|-------|-------------|
 | Draft | Being written; may be wrong anywhere | The agent |
 | Review | Complete enough to approve; quality profile and threat model written (§2.7); open questions, including each residual risk, listed with recommendations; companion written | The agent |
-| Approved | The human lead approved it and ruled every open question (sign-off S1 in `LIFECYCLE.md`); the date and the human lead's name go on the line | **Only the human lead** |
+| Approved | The human lead approved it and ruled every open question (sign-off S1 in `LIFECYCLE.md`); the date and the human lead's name go on the line | The human lead, or the agent only by recording the human lead's S1 words: given directly, relayed under `LIFECYCLE.md` §4, or a standing approval that names S1 (`LIFECYCLE.md` §1) |
 | Stable | Built, verified against the spec by audit, and the last phase merged (S4) | The agent, after the last phase's merge |
 
-An agent never sets Approved, and never carries Approved over to a new version whose
+An agent never approves a spec, never sets Approved without those words, and never carries Approved over to a new version whose
 behaviour changed: that version goes back to Review until the human lead approves the
 changed part (`LIFECYCLE.md` §5).
 
@@ -884,3 +884,4 @@ This document is released into the public domain under CC0 1.0 Universal.
 | 2.8.0 | 2026-12-13 | Add the design brief before approval and protect nested sample fences. |
 | 2.9.0 | 2026-12-13 | Include review classification in the header alongside design brief guidance. |
 | 2.10.0 | 2026-12-15 | Define the Minor alternative and preserve delivery commitments. |
+| 2.11.0 | 2026-12-19 | §2.1: an agent may set Approved only by recording the human lead's S1 words, given directly, relayed under `LIFECYCLE.md` §4 or by a standing approval that names S1 (`LIFECYCLE.md` §1). |

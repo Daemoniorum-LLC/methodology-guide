@@ -7,6 +7,18 @@ If none: docs/methodologies/.
 ## Human lead(s)
 Who gives the sign-offs in LIFECYCLE.md: [name(s), how to reach them]
 Delegates (optional): [S0, S1, S2, S3 or S4] -> [named human and scope]
+Standing approvals (LIFECYCLE.md §1): [link to each decision record holding the human lead's own words, or none]
+Only the human lead grants, widens or renews one; delegates never do. The lead or an agent may add a
+link to a record that holds its source (LIFECYCLE.md §1); an agent never adds or edits grant terms here.
+Relay sessions (LIFECYCLE.md §4): [how the human lead names relay sessions and the transports their relays may use, or none]
+Only the human lead names or changes a relay session, in their own words typed in that session, such as
+"this session is my relay session". The session ID is the one the app recorded where that turn was typed,
+so the human lead never types it. A fork, hand-off or other copy under a new session ID inherits no
+standing, while a resume under the same ID keeps it. An
+agent never adds or edits one here, and a session's title or name is never evidence. Naming a new relay
+session ends the previous one's standing unless the human lead says to keep both. Its relays cite the
+naming turn with their own, so a handoff costs one turn.
+If none: no relay counts; ask the human lead directly.
 The lead covers unassigned decisions. List standing design rules and conventions with version, human approval and scope. Default none.
 If none: there is no default. With no human lead named, an agent stops before S0 and asks who the
 human lead is; it never assumes that whoever started the session is one. An agent is never a human
@@ -42,6 +54,8 @@ LIVE-E2E-VERIFICATION.md).
 Give authorized reviewers durable links to sanitized evidence. Include suite and build revisions,
 environment, setup and rerun instructions. Safe reusable suites may be committed.
 See LIVE-E2E-VERIFICATION.md §3 for alternatives.
+Record S1 in the spec or combined record before the build. At every level keep S4 and
+standing-approval records outside the reviewed revision, so recording them cannot change the head.
 
 ## Code host and branch model
 Host: [e.g. a git host]; base branch: [name]; change-request form: [pull request, merge request, patch]
@@ -144,3 +158,8 @@ write to. Require human approval of the exact revision and an atomic match of he
 base and tested result tree at execution. Release always needs separate human authorization.
 Who deploys or announces, and how: [text, or "the human lead decides each time"]
 If none: the human lead decides each release. Merge automation stays off (LIFECYCLE.md §3).
+
+## Approved processors
+Outside services and accounts the human lead accepted, with the data classes, retention accepted, signer and date (SECURITY.md §5.2): [list, or none].
+Listing a service allows only the data classes it names, never personal data.
+If none: no service is listed, and SECURITY.md §5.2 rule 3 and §9 rule 4 apply as written.

@@ -1,9 +1,9 @@
 # Measurement Integrity
 
-**Version:** 2.1.3
+**Version:** 2.2.0
 **Status:** Public Domain
 **Authors:** Claude (Opus 5) + Human
-**Date:** 2026-12-15
+**Date:** 2026-12-19
 **License:** CC0 1.0 Universal (Public Domain Dedication)
 
 ---
@@ -139,6 +139,13 @@ independent things, and any one of them can be the wrong one.**
 State the identity of every artifact in the result. "Tests pass" is not a
 finding; "807 of 807 pass, compiler build F (fictional), matching worktree `HEAD`" is.
 
+Identity and layout are different checks. Check identity positively first: the resolved artifact's
+stamp, hash or version, its configuration and the account it runs under, failing closed on any
+mismatch. Only then may a check on incidental layout (a tool's helper files) report the
+difference and continue, unless it touches secrets, spend or isolation. A difference that changes
+which artifact or configuration is resolved, such as an install path or an override file, or any
+field a result is read from, is identity and fails closed. A lock file is identity.
+
 ---
 
 ## 3. Structural Rules
@@ -259,3 +266,4 @@ This document is released into the public domain under CC0 1.0 Universal.
 | 2.1.1 | 2026-12-13 | "This canon" and the §5 heading say "kit". |
 | 2.1.2 | 2026-12-15 | Use a fictional compiler label in the artifact identity example. |
 | 2.1.3 | 2026-12-15 | Update the project coordination reference. |
+| 2.2.0 | 2026-12-19 | §2.4 checks identity positively first and fails closed on it, including install paths, override files and result fields; only incidental layout is reported. Lock files count as identity. |
