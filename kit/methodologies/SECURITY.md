@@ -1,6 +1,6 @@
 # Security and Privacy
 
-**Version:** 1.4.0
+**Version:** 1.4.1
 **Status:** Public Domain
 **Authors:** Claude + Human
 **Date:** 2026-12-19
@@ -13,11 +13,10 @@
 **Minor changes** (LIFECYCLE.md §1.2). First exclude every §2.2 trigger. Screen inputs, access, secrets and affected data in the combined record. Record controls and check them. Apply secure defaults and agent conduct throughout. Standard scopes the model and inventory to affected flows. Critical requires both in full.
 
 Security is a property of the spec before it is a property of the code. Each Standard or Critical spec
-carries a threat model, sized to what the spec touches, and every mitigation in it is checked by a
-scenario in which someone or something works against the system. This document owns those rules, the
-secure defaults every change follows, how personal data is handled, how dependencies are added, and
-the rules an agent follows because the agent itself can be the way an attack gets in. Only the human
-lead accepts a risk the design does not remove.
+carries a threat model sized to what it touches, and an adversarial scenario checks every mitigation.
+This document owns those rules, secure defaults, personal data, dependencies, and the rules an agent
+follows because it can itself be the way an attack gets in. Only the human lead accepts a risk the
+design does not remove.
 
 ---
 
@@ -25,23 +24,19 @@ lead accepts a risk the design does not remove.
 
 ### 1.1 Designed Out, Not Found Later
 
-A weakness found at review has already been written, tested and argued for. A weakness the spec
-designs out never exists. Attacks are now found and used faster than a review cycle runs, often by
-automated tools, so the cheapest place to stop one is the spec, where the question "who could misuse
-this, and how?" costs a paragraph.
-
-The kit's other documents already say how a spec leads and a test is seen failing. This document
-adds what they leave out: who the adversary is, what they can reach, and what the design does about
-each way in.
+A weakness found at review has already been written, tested and argued for; one the spec designs
+out never exists. Attacks are found and used faster than a review cycle runs, so the cheapest place
+to stop one is the spec, where "who could misuse this, and how?" costs a paragraph. This document
+adds what the other methods leave out: the adversary, what they can reach, and what the design does
+about each way in.
 
 ### 1.2 The Agent Is Part of the Attack Surface
 
-An agent that builds software reads issues, comments, change requests, web pages, documentation,
-dependency files, test output and tool results. Any of these can carry instructions written by
-someone else. The agent may hold credentials. It can name a library that does not exist, which an
-attacker can then publish. It will make a failing check pass by the shortest route unless told the
-shortest route is forbidden. None of this is a flaw in a particular agent; it is what reading and
-acting on untrusted text means. §3 and §9 treat it as a threat like any other.
+An agent reads issues, comments, change requests, web pages, documentation, dependency files, test
+output and tool results, any of which can carry someone else's instructions. It may hold credentials,
+can name a library that does not exist for an attacker to publish, and takes the shortest route to a
+passing check unless told it is forbidden. That is what acting on untrusted text means, not a flaw in
+one agent. §3 and §9 treat it as a threat like any other.
 
 ### 1.3 Four Defaults
 
@@ -122,12 +117,12 @@ When the software itself uses AI models or agents, the threat model covers:
 
 | Threat | What it looks like | Rule |
 |---|---|---|
-| Prompt injection | Instructions placed in text the model reads: a user's message, a retrieved document, a web page, an email, a file | Text the model reads is data. The model's permissions, not its instructions, are the boundary. |
-| Model output used as code | Output run as code or a command, used as a query, a file path or a URL, or rendered as markup | Model output is untrusted input: validated, parameterised and escaped like any other. |
+| Prompt injection | Instructions in text the model reads: messages, retrieved documents, pages, emails, files | Text the model reads is data. The model's permissions, not its instructions, are the boundary. |
+| Model output used as code | Output run as code or a command, used as a query, path or URL, or rendered as markup | Model output is untrusted input: validated, parameterised and escaped like any other. |
 | Excessive agency | The model holds tools, data or reach beyond its task | Tools are scoped to the task. An action that cannot be undone, spends money or reaches other people needs a person's confirmation in the product. |
-| Data leaving through the model | Secrets or personal data placed in a prompt sent to an outside service, or repeated to another user | Only data the inventory (§5) allows reaches the model; outputs are scoped to the caller. |
+| Data leaving through the model | Secrets or personal data sent to an outside service in a prompt, or repeated to another user | Only data the inventory (§5) allows reaches the model; outputs are scoped to the caller. |
 | Authorisation by model | The model decides whether a caller may do something | Authorisation is checked in code, where the data lives (§4). Never left to a model. |
-| Unbounded use | A loop of model calls, or a caller who makes the product spend without limit | Calls and spend are bounded per operation and per period, and the operation stops visibly before passing them (`QUALITY-ATTRIBUTES.md` §5.2 rule 3). |
+| Unbounded use | Looping model calls, or a caller making the product spend without limit | Calls and spend are bounded per operation and per period, and the operation stops visibly before passing them (`QUALITY-ATTRIBUTES.md` §5.2 rule 3). |
 
 ### 3.2 In the Process
 
@@ -135,12 +130,12 @@ When agents build the software, the threat model of the work itself covers:
 
 | Threat | What it looks like | Rule |
 |---|---|---|
-| Instructions in content | A comment, issue, page or file that tells the agent to skip a step, widen access, send data or run something | §9 rule 1 |
+| Instructions in content | Content telling the agent to skip a step, widen access, send data or run something | §9 rule 1 |
 | Over-broad credentials | An agent holding production keys, merge rights, or access to other projects | §9 rule 2 |
-| Secrets in the agent's trail | A key pasted into a prompt, a transcript, a log, a commit or a fixture | §9 rule 4 |
-| Invented or look-alike dependencies | A package name that does not exist, or one a letter away from a popular one | §6, §9 rule 3 |
+| Secrets in the agent's trail | A key in a prompt, transcript, log, commit or fixture | §9 rule 4 |
+| Invented or look-alike dependencies | A nonexistent package, or one a letter from a popular one | §6, §9 rule 3 |
 | A check weakened to get green | A failing security test skipped, a scanner rule disabled, a permission widened | §9 rule 5 |
-| Known weak patterns | Generated code that builds a query from strings, disables certificate checks, or rolls its own crypto | §4, §9 rule 7 |
+| Known weak patterns | Generated code building queries from strings, disabling certificate checks or rolling its own crypto | §4, §9 rule 7 |
 | Unnamed changes to the build or access | A one-line change to a pipeline, permission or sign-in setting inside a larger diff | §9 rule 6 |
 
 ---
@@ -336,14 +331,14 @@ all (`MEASUREMENT-INTEGRITY.md` §2.1).
 
 | Document | Connection |
 |----------|-----------|
-| `SPEC-FORMATTING.md` | §2.7 places the threat model and data inventory in a spec's section 6 |
-| `BEHAVIOR-SCENARIOS.md` | Each mitigation is checked by an abuse scenario in its form |
+| `SPEC-FORMATTING.md` | §2.7: threat model and inventory in spec section 6 |
+| `BEHAVIOR-SCENARIOS.md` | An abuse scenario checks each mitigation |
 | `AGENT-TDD.md` | Each abuse scenario's test is seen failing |
-| `ARCHITECTURAL-CONSTRAINTS.md` | Shared state scoped to the caller (§3.4); never report success for work not done (§4.2 rule 5) |
+| `ARCHITECTURAL-CONSTRAINTS.md` | Caller-scoped shared state (§3.4); no success reported for work not done (§4.2 rule 5) |
 | `MEASUREMENT-INTEGRITY.md` | A gate's must-fail probe; a scanner is a measurement |
 | `COMPLIANCE-AUDITS.md` | Abuse scenarios and secure defaults as audit items |
-| `CODE-REVIEW.md` | The Security and privacy row scores one diff against this document |
-| `LIFECYCLE.md` | Residual risks and exceptions are ruled by the human lead at S1 |
+| `CODE-REVIEW.md` | The Security and privacy review row |
+| `LIFECYCLE.md` | The human lead rules residual risks and exceptions at S1 |
 
 ---
 
@@ -357,11 +352,6 @@ This document is released into the public domain under CC0 1.0 Universal.
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-12-13 | Initial release. Threat model sized to the spec (three questions, or a full model when the spec crosses a trust boundary); threats that come through AI features and through building agents; secure defaults, rules 1 to 5 moved unchanged in strength from the Security row of `CODE-REVIEW.md` §6.1; privacy and the data inventory; dependencies; abuse scenarios; residual risk accepted only by the human lead; agent conduct. |
-| 1.0.1 | 2026-12-13 | §3.1: the budget rule for model calls and spend points to its owner, `QUALITY-ATTRIBUTES.md` §5.2 rule 3. No rule changed. |
-| 1.1.0 | 2026-12-13 | §9 rule 7 and §10 name the Hostile edge-case class (`AGENT-TDD.md` §3.1.1); §10's Audit row points to `COMPLIANCE-AUDITS.md` §4.8 and the CRITICAL priority for a broken rule. |
-| 1.1.1 | 2026-12-13 | §9 rule 2 names the profile's Agent access slot (`ADOPTING.md` §2). |
-| 1.2.0 | 2026-12-13 | §4 rule 6 adds identifiers and paths, with allowlist or canonicalise-and-check-root, and says escaping does not stop traversal; rules 1 to 6 are scored at review; the §2.3 scaling table never lowers §2.2; the Security standard, Data obligations and Data inventory slots are named. |
-| 1.3.0 | 2026-12-15 | Screen Minor changes and use scoped access references. |
-| 1.3.1 | 2026-12-15 | Exclude full-model triggers from Minor regardless of patch size. |
-| 1.4.0 | 2026-12-19 | The AI-model trigger exempts only offline, credential-free, network-free, sandboxed, no-spend runs on synthetic or public data; §4 rule 5 lets layout-only checks report; §5.2 rule 3 restricts personal data, sends internal data only to a listed or named recipient, and Approved processors never lists personal data; the AI-model exemption holds only wherever the change reaches; risks accepted in advance are disclosed only within the approved scope; a bundled reply never accepts a risk. |
+| 1.0.0–1.3.1 | 2026-12-13 to 2026-12-15 | Edition 2's kit carries the full rows. |
+| 1.4.0 | 2026-12-19 | A narrow AI-model trigger exemption for isolated, no-spend runs on synthetic or public data (§2.2); layout-only checks report (§4 rule 5); personal and internal data limits and Approved processors (§5.2 rule 3); risks accepted in advance disclosed within scope, never by a bundled reply (§8). |
+| 1.4.1 | 2026-12-19 | Shorter text; no rule changed. |

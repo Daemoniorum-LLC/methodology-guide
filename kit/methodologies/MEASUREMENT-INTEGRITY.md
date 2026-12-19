@@ -1,6 +1,6 @@
 # Measurement Integrity
 
-**Version:** 2.2.0
+**Version:** 2.2.1
 **Status:** Public Domain
 **Authors:** Claude (Opus 5) + Human
 **Date:** 2026-12-19
@@ -14,14 +14,13 @@ Measurement Integrity is the practice of establishing that a check **actually
 examined what you believe it examined**, and that it is **capable of failing**,
 before its result is treated as evidence.
 
-It answers a question orthogonal to the rest of the kit. Agent-TDD
-(`AGENT-TDD.md`) asks what a test should assert. Live E2E Verification
-(`LIVE-E2E-VERIFICATION.md`) asks where it runs and against what. Compliance
-Audits (`COMPLIANCE-AUDITS.md`) ask whether the implementation matches the spec.
-All three assume the instrument works. This document does not.
+Agent-TDD (`AGENT-TDD.md`) asks what a test should assert, Live E2E Verification
+(`LIVE-E2E-VERIFICATION.md`) where it runs, and Compliance Audits
+(`COMPLIANCE-AUDITS.md`) whether the implementation matches the spec. All three
+assume the instrument works. This document does not.
 
-A check can be well-designed by every other standard in this kit and still
-report a confident pass having measured **nothing at all**.
+A check that meets every other standard here can still report a confident pass
+having measured **nothing at all**.
 
 ---
 
@@ -31,14 +30,10 @@ report a confident pass having measured **nothing at all**.
 
 **A failing instrument and a passing subject produce the same output.**
 
-`LIVE-E2E-VERIFICATION.md` §1.1 establishes that green tests prove internal
-consistency, not that the thing works. This document takes the prior step:
-before asking what a green light proves, establish that the light is wired to
-anything.
-
-The defect is not that checks are wrong. Wrong checks are discovered quickly,
-because their answers conflict with reality. The defect is that checks **fail
-silently, and silence is indistinguishable from success**:
+Green tests prove internal consistency, not that the thing works (`LIVE-E2E-VERIFICATION.md` §1.1);
+this document first establishes that the light is wired to anything. Wrong checks are found quickly
+because their answers conflict with reality. The defect is that checks **fail silently, and silence
+is indistinguishable from success**:
 
 | the instrument did this | it reported |
 |---|---|
@@ -58,9 +53,8 @@ more tests but in a **positive control**: a run where the correct answer is know
 to be *failure*, performed with the same instrument, immediately before or after
 the run whose answer you intend to trust.
 
-This is the discipline experimental science already uses, and for the same
-reason: an assay that cannot distinguish the sample from the blank has not
-measured the sample.
+Experimental science uses the same discipline: an assay that cannot tell the sample from the blank
+has not measured the sample.
 
 ---
 
@@ -240,12 +234,10 @@ that makes the next instance recognisable.
 | `COMPLIANCE-AUDITS.md` | Does implementation match spec? | Can the audit's own query fail? |
 | `CODE-REVIEW.md` | Is the diff correct before it ships? | Was the evidence in the review measured or asserted? |
 | `PROJECT-COORDINATION.md` | What did we learn? | A false pass is a lesson with no failure attached to it. |
-| `QUALITY-ATTRIBUTES.md` | Does it meet its target? | A budget or growth result reports §4's four items plus the workload and environment it ran at (`QUALITY-ATTRIBUTES.md` §3); a result without them cannot be compared with its target. |
+| `QUALITY-ATTRIBUTES.md` | Does it meet its target? | A budget or growth result reports §4's four items plus its workload and environment (`QUALITY-ATTRIBUTES.md` §3), or it cannot be compared with its target. |
 
-Measurement Integrity is deliberately the smallest of these. It is a
-precondition, not a process: it adds four questions and a handful of structural
-rules, and it earns its place only because every incident cited above cost real
-work and none was caught by the others.
+Measurement Integrity is deliberately the smallest of these: a precondition, not a process, of four
+questions and a few structural rules.
 
 ---
 
@@ -259,11 +251,6 @@ This document is released into the public domain under CC0 1.0 Universal.
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-09-17 | Adopted into the canonical set. |
-| 1.0.1 | 2026-10-08 | Added the License and Revision History sections. |
-| 2.0.0 | 2026-12-13 | Public edition: names no organization, platform or product as a requirement; tool bindings move to the project's adoption profile (ADOPTING.md). This document needed no binding changes; version aligned with the public kit. |
-| 2.1.0 | 2026-12-13 | §5: a row for `QUALITY-ATTRIBUTES.md`: a budget or growth result reports §4's four items plus its workload and environment. |
-| 2.1.1 | 2026-12-13 | "This canon" and the §5 heading say "kit". |
-| 2.1.2 | 2026-12-15 | Use a fictional compiler label in the artifact identity example. |
-| 2.1.3 | 2026-12-15 | Update the project coordination reference. |
+| 1.0.0–2.1.3 | 2026-09-17 to 2026-12-15 | Edition 2's kit carries the full rows. |
 | 2.2.0 | 2026-12-19 | §2.4 checks identity positively first and fails closed on it, including install paths, override files and result fields; only incidental layout is reported. Lock files count as identity. |
+| 2.2.1 | 2026-12-19 | Shorter text; no rule changed. |

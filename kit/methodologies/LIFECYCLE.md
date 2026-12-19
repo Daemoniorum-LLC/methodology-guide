@@ -1,6 +1,6 @@
 # Lifecycle and Sign-offs
 
-**Version:** 2.1.0
+**Version:** 2.1.1
 **Status:** Public Domain
 **Authors:** Claude + Human
 **Date:** 2026-12-19
@@ -236,15 +236,6 @@ This document is released into the public domain under CC0 1.0 Universal.
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-12-13 | Initial release. Names the human lead, the seven stages and the sign-offs S0 to S4 that the other documents assumed but did not state. |
-| 1.1.0 | 2026-12-13 | Stages 1 and 2 name DOMAIN-MODELING.md and BEHAVIOR-SCENARIOS.md as owning documents; §8 lists them. |
-| 1.2.0 | 2026-12-13 | Stage table: Spec names `SECURITY.md` and `QUALITY-ATTRIBUTES.md`; Build names `SECURITY.md` §9 agent conduct; Verify names `QUALITY-ATTRIBUTES.md`. S1: a loosened target and each residual risk are open questions an agent never accepts. §8 row for both documents. |
-| 1.3.0 | 2026-12-13 | S1 bullet adds a change to stored data with no way back and a breaking interface change (`QUALITY-ATTRIBUTES.md` §9, §10). |
-| 1.3.1 | 2026-12-13 | Owning documents for Propose and for Review and merge name the sections that exist in `CODE-REVIEW.md`; S4 is drawn on the arrow out of Review and merge. |
-| 1.4.0 | 2026-12-13 | S3 stays in Verify when capture moves to another person or environment. |
-| 1.5.0 | 2026-12-13 | Agents classify whole changes and record evidence according to risk. |
-| 1.6.0 | 2026-12-13 | Map human-facing tasks to project design decisions and evidence. |
-| 1.7.0 | 2026-12-13 | Apply whole-change risk classification alongside human-facing verification. |
-| 2.0.0 | 2026-12-15 | Assign human decisions, separate merge execution, scale evidence and add optional lifecycle guidance. |
-| 2.0.1 | 2026-12-15 | Protect release authority, review classification, human execution grants and the exact merge result. |
-| 2.1.0 | 2026-12-19 | Standing approvals granted only by the human lead, covering S0–S3 only as far as their words reach and never S4 or release (§1); first-hand relays of the lead's words, from a relay session the lead named in a turn typed there (bound to the session ID the app recorded; copies under a new ID inherit nothing and a relay session first confirms it is not one), over any transport the profile lists, with any app-supplied sender ID matching, citing the session ID, the ID of a turn the lead typed there and its time, count for any sign-off, S4 included, never from a shared-account comment, and a relayed S4 names or postdates the exact head (§4, §3); a none limit means zero; the lead may adopt a drafted grant's exact text at an unchangeable version by a reply naming it or answering a question about it alone, never by a bundled reply; S1 words, however given, move a spec to Approved; delegates never grant; runs separated from releases with all usage counted (§3); quoted S0 intent for Minor, with a named level checked against triggers (§1.2); S1 and S3 coverable by a standing approval that names them; a level asked once, with a floor; bundled questions with risk exceptions; S2 for internal tools; S3 evidence tied to the rendered output; rulings kept across fixes that add no trigger (§5); the kit's own decisions listed. |
+| 1.0.0–2.0.1 | 2026-12-13 to 2026-12-15 | Edition 2's kit carries the full rows. |
+| 2.1.0 | 2026-12-19 | Standing approvals and run authorizations, granted only by the human lead in their own words and never covering S4 or release (§1, §3); first-hand relays from relay sessions the lead names, and a relayed S4 that names or postdates the head (§4, §3); S1 words, however given, move a spec to Approved; quoted Minor intent and a level floor (§1.1, §1.2); bundled questions, internal-only S2 choices and S3 evidence tied to the rendered output (§3); rulings kept across fixes (§5); the kit's own decisions listed. |
+| 2.1.1 | 2026-12-19 | Shorter text; no rule changed. |

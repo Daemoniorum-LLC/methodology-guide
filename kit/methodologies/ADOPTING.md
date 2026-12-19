@@ -1,6 +1,6 @@
 # Adopting the Kit
 
-**Version:** 2.1.0
+**Version:** 2.1.1
 **Status:** Public Domain
 **Authors:** Claude + Human
 **Date:** 2026-12-19
@@ -14,10 +14,9 @@ This kit is a set of methods for building software with AI agents: the spec lead
 specification, measurements must be able to fail, and a person decides at a few named points
 (`LIFECYCLE.md`). It assumes no particular agent tool, code host, tracker or coordination service.
 
-Where a method needs something only your project can supply (who approves, where evidence is kept,
-which file your agents read first), the kit names a **slot**, and you fill it in once, in a short file
-called the **adoption profile**. This page says how to adopt the kit in five steps, and gives the
-profile template and a short note for your agents.
+Where a method needs something only your project supplies, the kit names a **slot** that you fill in
+once, in the **adoption profile**. This page gives five adoption steps, the profile template and a
+snippet for your agents.
 
 ---
 
@@ -25,11 +24,8 @@ profile template and a short note for your agents.
 
 ### Step 1: Copy the kit into the repository
 
-Copy the whole kit folder into the repository it will govern, for example as `docs/methodologies/`.
-Spec-Driven Development needs the method to travel with the code: an agent working in the repository
-reads the method from the repository, not from somewhere it may not be able to reach.
-
-Copy it whole. The documents refer to each other by name.
+Copy the whole kit folder into the repository it will govern, for example as `docs/methodologies/`,
+so agents read the method beside the code. Copy it whole: the documents refer to each other by name.
 
 ### Step 2: Fill in the adoption profile
 
@@ -39,10 +35,9 @@ Every slot has a stated fallback for `none`; nothing in the kit requires you to 
 
 ### Step 3: Point your agents at it
 
-Paste the snippet in section 3 into the file your agent tools read first in this repository. Products
-differ; some examples are `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md`.
-Use whichever your tools read, or several. A tool that reads no such file gets the snippet as the first
-message of each session.
+Paste the snippet in section 3 into the file your agent tools read first, such as `AGENTS.md`,
+`CLAUDE.md`, `GEMINI.md` or `.github/copilot-instructions.md`, or several. A tool that reads no such
+file gets the snippet as the first message of each session.
 
 ### Step 4: Start small
 
@@ -73,9 +68,8 @@ shared control changes. Revisit a dormant profile when a first interface is prop
 
 ### Updating the kit
 
-Replace the kit folder with a newer version. The profile is outside it and stays as it is. Each
-document's version line and revision history say what changed; if a new version adds a slot, the
-document says what to do while the slot is unfilled.
+Replace the kit folder with a newer version; the profile outside it stays. Version lines and
+revision histories say what changed, including what to do while a new slot is unfilled.
 
 ---
 
@@ -313,81 +307,68 @@ This project's own tools, paths and people are in `docs/PROFILE.md`.
 
 ## 4. What Adopting Does Not Require
 
-- **No particular agent tool.** The snippet goes wherever your tools look.
-- **No particular code host, tracker or review product.** The documents say "change request",
-  "work item" and "a review tool", and name products only as examples.
-- **No coordination service.** Coordination is described by the properties it needs; without one,
-  agents report the gap.
-- **No enforcement.** Hooks and CI checks make the methods harder to skip, and the documents describe
-  what each kind of check catches, but every method works from the text alone.
+- **No particular agent tool, code host, tracker or review product.** The documents name products
+  only as examples.
+- **No coordination service.** Without one, agents report the gap.
+- **No enforcement.** Hooks and CI checks make the methods harder to skip, but every method works
+  from the text alone.
 
 ---
 
 ## 5. Worked example of searching a seed catalogue
 
-This fictional walkthrough compresses the records into one page. The names, decisions,
-measurements and outcomes are simulated. They cannot authorize work on a real project.
+This fictional walkthrough compresses the records into one page. Its names, decisions and results
+are simulated and cannot authorize work on a real project.
 
 ### 5.1 Scope and decision
 
 On 2026-12-13 Mira, the human lead, says at S0, “Let visitors show only seeds suitable for shade.”
-The existing page displays up to 100 public seed cards. Each already has a boolean
-`shade` field, verified against the catalogue schema and all 100 sample cards.
-The agent selects **Standard** under `LIFECYCLE.md` §1.1. This adds behaviour to an
-existing screen without changing permissions, storage, trust or external contracts.
-No tracker is used. Live verification is enabled. A shared evidence store outside version control holds `shade/Ph1/`.
+The page shows up to 100 public seed cards, each with a boolean `shade` field verified against the
+schema and all 100 sample cards. The agent selects **Standard** under `LIFECYCLE.md` §1.1: new
+behaviour on an existing screen, with no change to permissions, storage, trust or external contracts.
+No tracker is used. Live verification is enabled. Evidence lives in `shade/Ph1/` in a shared store
+outside version control.
 
 ### 5.2 The spec and its companion
 
-**SHADE-SPEC.md v1.0.0**, one phase, read at catalogue revision 42. A “match” means
-a card with `shade = true`. Filter the loaded page only. Preserve source order.
-Do not change search, save preferences or fetch more data. Empty input gives no cards.
-The existing loader rejects card 101 before rendering and reports malformed records.
+**SHADE-SPEC.md v1.0.0**, one phase, at catalogue revision 42: show only cards with `shade = true`
+on the loaded page, in source order. No search change, saved preference or extra fetch. Empty input
+gives no cards; the existing loader already rejects card 101.
 
 **Task brief.** A keyboard user on a narrow screen needs to find shade plants and return
-to the full list. That need is a hypothesis. Mira maintains Catalogue Design v2 outside
-the kit, linked from the profile and agent instructions. Reuse its native checkbox and
-count status so one toggle restores the list. A separate results page adds a return
-step. Check focus and announcements at narrow widths. No new variant or exception.
+to the full list; that need is a hypothesis. Mira's Catalogue Design v2, linked from the profile
+and agent instructions, supplies a native checkbox and count status, so one toggle restores the
+list. Check focus and announcements at narrow widths. No new variant or exception.
 
-Prior research covers the checkbox but not restoring the list with a keyboard.
-That evidence gap requires a user test. Before observing use, plan one attempt
-per gardener. At least four of five must find a shade plant and restore the list unaided,
-with no wrong selection or moderator prompt. Otherwise revise and retest. Document
-consent, purpose, minimum fields, access, retention and deletion before collection.
+No prior research covers restoring the list by keyboard, so a user test is planned before
+observing use, one attempt per gardener: at least four of five must find a shade plant and restore
+the list unaided, with no wrong selection or moderator prompt, or the design is revised and retested. Document consent, purpose, minimum fields,
+access, retention and deletion before collection.
 
-**Threat model.** Public labels are untrusted text. A contributor could supply markup
-that alters the page. Use the existing text renderer. The filter can read public cards
-and change visible rows only. No extra application permissions, dependencies, private data, logs
-or new service calls. The agent treats labels as data. No residual risk identified beyond
-the existing catalogue controls. The count on screen is the success signal.
+**Threat model.** Public labels are untrusted text that could alter the page. Use the existing
+text renderer and treat labels as data. The filter reads public cards and changes visible rows
+only: no new permissions, dependencies, private data, logs or service calls. No residual risk
+beyond the existing catalogue controls.
 
-| Area | Target or exclusion | Proof |
-|---|---|---|
-| Security | A label containing markup stays literal | AC3 |
-| Privacy | No personal information in the filter or shared results | AC1 and cleared study summary |
-| Performance and complexity | At most one shade lookup per card | AC4 |
-| Resources and cost | Zero network requests on toggle | AC4 |
-| Reliability | Clearing restores every original card in order | AC1 |
-| Observability | Announced count equals visible count on each toggle | AC2 |
-| Accessibility | WCAG 2.2 AA for the changed control and status, including name, keyboard access and announcements | AC2 |
-| Data integrity | No writes or stored format changes | Outside scope |
-| Compatibility | No externally consumed interface changes | Outside scope |
+The quality profile covers all nine areas: a label containing markup stays literal (security, AC3); no
+personal information in the filter or shared results (privacy, AC1 and the cleared study summary);
+at most one shade lookup per card and zero requests on toggle (performance and cost, AC4); clearing
+restores every card in order (reliability, AC1); the announced count equals the visible count, and the
+changed control and status meet WCAG 2.2 AA (observability and accessibility, AC2). Data integrity and
+compatibility are outside scope: no writes, no format or interface changes.
 
-Mira answers each question separately on 2026-12-13. The agent asks about the control,
-recommending a checkbox. Mira rules “Use a checkbox.” Asked about the initial state,
-she accepts the recommendation “Start unchecked.” For the count wording she approves
-the recommended “Seeds shown” followed by the number, including zero. The spec records
-each ruling. Mira confirms Standard and approves the spec and companion at v1.0.0 (S1).
+Mira answers each question separately on 2026-12-13: “Use a checkbox.”; she accepts the
+recommendation “Start unchecked.”; and she approves the recommended count wording “Seeds shown”
+with the number, including zero. The spec records each ruling. Mira confirms Standard and approves
+the spec and companion at v1.0.0 (S1).
 
 During Build the agent asks about the label and recommends “Shade only”. Mira rules
 “Use Shade only” (S2). On 2026-12-13 the agent records the exact wording in both documents at v1.0.1.
 The revision entry records a label clarification only. The approved behaviour is unchanged.
 
-**Companion v1.0.1, excerpt.** “Visitors can check Shade only to narrow the page.
-Clearing the choice brings back all the cards. Seeds shown tells you how many remain.
-We do not remember the choice. Mira approved starting with the full page and chose
-the label. We checked the existing cards. The filter works only on this page.”
+**Companion v1.0.1, excerpt.** “Check Shade only to narrow the page; clearing it brings back
+every card. Seeds shown tells you how many remain. We do not remember the choice. Mira approved
+starting with the full page and chose the label.”
 
 ### 5.3 Build and verification
 
@@ -395,39 +376,32 @@ The following scenarios are also the test names in the phase record.
 
 | Criterion | Given and when | Then | Failing observation and final result |
 |---|---|---|---|
-| Ph1-AC1 | Given cards A (sun), B (shade), C (sun), toggle on then off | Show [B], then [A, B, C] | Initially all three stayed visible. Returning [A] or restoring [C, B, A] failed despite correct counts. The fixed version returned [B], then [A, B, C]. Empty input stayed empty. |
-| Ph1-AC2 | Given two sun cards, toggle on then off with Space | Focus stays on the named checkbox and the announced count matches the visible count both times | Initially silent. Removing the name failed the accessibility check. Focus stayed on “Shade only” and “Seeds shown” announced 0 then 2, matching the display. |
-| Ph1-AC3 | Given a card with `shade = true` labelled `<b>Fern</b>`, select matches | The card remains with literal angle brackets | Formatting the label lost the brackets. The text renderer preserved the full label without creating a bold element. |
-| Ph1-AC4 | Given 10 then 100 cards, toggle on | At most 10 then 100 lookups and no requests | A duplicate scan counted 20 and 200. An added fetch counted one. Final counts were 10 and 100 with zero requests. |
+| Ph1-AC1 | Given cards A (sun), B (shade), C (sun), toggle on then off | Show [B], then [A, B, C] | Initially all three stayed; returning [A] or restoring [C, B, A] also failed. Fixed: [B], then [A, B, C]; empty input stays empty. |
+| Ph1-AC2 | Given two sun cards, toggle on then off with Space | Focus stays on the named checkbox and the announced count matches the visible count both times | Initially silent; removing the name fails the check. Fixed: focus stays on “Shade only”, and the status announces “Seeds shown” 0 then 2. |
+| Ph1-AC3 | Given a card with `shade = true` labelled `<b>Fern</b>`, select matches | The card remains with literal angle brackets | Formatting the label lost the brackets. The text renderer keeps them, with no bold element. |
+| Ph1-AC4 | Given 10 then 100 cards, toggle on | At most 10 then 100 lookups and no requests | A duplicate scan counted 20 and 200, an added fetch one. Final: 10 and 100, zero requests. |
 
-After observing the failing tests, the agent implements the filter by deriving the visible list from the original cards
-on every toggle, then rendering the list and its length together. The existing loader
-test rejects 101 cards. Restoring the original display function undoes the change.
+After observing the failing tests, the agent derives the visible list from the original cards on
+every toggle and renders it with its length. Restoring the original display function undoes it.
 
-A real browser in the story exercises the running page. The team plans AC1 through AC4 before discovery.
-The sanitized report for run R7 of suite revision 43 against build 43 lists the same four IDs
-once each in discovery and execution, with a successful runner exit, zero skipped and
-zero failures including assertions. A keyboard and screen-reader walkthrough confirms
+The sanitized report for run R7 of suite revision 43 against build 43 lists the four planned IDs
+once each in discovery and execution, with a successful exit and zero skips or failures. A keyboard and screen-reader walkthrough confirms
 the announced counts. The accessibility checklist records a pass for every applicable
 criterion and reasons for exclusions. The recording shows both toggle positions, focus,
 literal text and the count. On 2026-12-14 Mira views it and says “I approve this recording” at S3.
 
-In the fictional study, five gardeners try build 43 after permission and consent.
-The neutral task is “Choose a plant for a shady bed, then show the whole catalogue.”
-Four finish unaided. One needs help restoring the list. The cleared summary retains
-that attempt, giving 4/5 unaided. This small sample cannot establish prevalence.
-A narrow keyboard walkthrough confirms visible focus and wrapping at 320 CSS pixels.
-Only cleared summaries leave the study. This simulation cannot satisfy a real study.
+In the fictional study, five consenting gardeners try build 43 on the task “Choose a plant for a
+shady bed, then show the whole catalogue.” Four finish unaided; the cleared summary keeps the one
+who needed help, giving 4/5, too small to establish prevalence. A keyboard walkthrough at 320 CSS
+pixels confirms focus and wrapping. Only cleared summaries leave the study.
 
 ### 5.4 Proposal, review and follow-up
 
-The full regression suite passes on 43 without exclusions. The audit maps each row above to its named test and marks all four compliant. It checks
-the four scenarios against the nine quality rows, the markup mitigation and both version
-lines. The review confirms Standard under rule 3 because the local filter adds behaviour
-without touching a Critical area. It records base 42 and the digest for revision 43,
-with no exclusions. Shared audit and review records leave the code revision unchanged.
-The change request links the sanitized report, audit and review. Its lowest score is Correctness 3 because
-the reader should verify order restoration. No findings or verification gaps remain.
+The full regression suite passes on 43 without exclusions. The audit maps each row to its test,
+all four compliant, against the nine quality rows and the markup mitigation. The review confirms
+Standard under rule 3 and records base 42 and the digest for revision 43, with no exclusions;
+shared records leave the code revision unchanged. The change request links the report, audit and
+review. No findings or verification gaps remain.
 
 On 2026-12-14 Mira checks base 42 and the tested 43 tree. The reviewed head is still 43. She approves 43 at S4 and merges 43 by fast-forward onto unchanged base 42.
 The agent updates the phase record, marks the completed spec stable, removes the branch
@@ -435,9 +409,10 @@ and records the lesson that a visible count can still be silent to a screen read
 
 ## 6. Minor change record and worked example
 
-Start in an issue or ticket before any commit if a PR needs an existing branch change. Link it from the PR. Use a durable change request or project record with a stable ID (here, guide-fix-12). Fill in intent and S1
-before implementation, results before proposal and S4 on the final revision. Use a stable
-link for subsequent decisions. These examples are fictional. For a UI correction include the real-interface
+Start in an issue or ticket before any commit if a PR needs an existing branch change. Use a
+durable change request or project record with a stable ID (here, guide-fix-12), linked from the PR.
+Fill in intent and S1 before implementation, results before proposal and S4 on the final revision.
+Use a stable link for subsequent decisions. These examples are fictional. For a UI correction include the real-interface
 evidence link and assigned S3 decision before proposal.
 
 | Field | Minor example |
@@ -456,54 +431,45 @@ reclassify under LIFECYCLE.md §1.1. Complete the higher-level records before co
 
 ## 7. Critical worked example
 
-The profile names Jo for S0 and S1, Lee for S4 and a merge queue authorized to execute
-only after required checks and an atomic head, base and result match. Live verification is enabled.
-On 2026-12-14 Jo requests removal of an obsolete export permission (S0). This crosses
-a permission boundary, so even a one-line fix is Critical. The team records its current
-access test and the affected service callers. The full inventory covers account IDs,
-export contents and audit events. The threat model identifies stale grants and requires
-a fresh authorization check before reading data. The spec assesses all nine quality
-areas, including compatibility for remaining callers and a zero unauthorized reads target.
+The profile names Jo for S0 and S1, Lee for S4 and a merge queue authorized to execute only after
+required checks and an atomic head, base and result match. Live verification is enabled. On
+2026-12-14 Jo requests removal of an obsolete export permission (S0). It crosses a permission
+boundary, so even a one-line fix is Critical. The full inventory covers account IDs, export
+contents and audit events; the threat model requires a fresh authorization check before any read;
+all nine quality areas are assessed, with a target of zero unauthorized reads.
 Jo confirms Critical and approves EXPORT-SPEC.md and its companion at v1.0.0 on 2026-12-14 (S1).
 The service has no UI or unresolved visible choice. S2 and S3 do not apply.
 
-A revoked caller initially obtains a file. After the fix, AC1 denies that caller
-before any read and AC2 still permits the authorized caller. The live suite E5 runs
-both cases against C8 with synthetic data and no skips. The team links the sanitized
-report and rerun instructions. The separate audit maps both criteria to passing cases.
-The review records base C7 and the subject digest for C8. Independent reviewer Ren
-finds a stale cache path. In suite E6 a revoked caller with a warm cache reads a file
-on C8, violating AC1. After the fix, run R9 of E6 on C9 passes all three planned cases
-with no skips or unauthorized reads. The audit links the sanitized report, updated
-rerun instructions and results for each criterion. Full regression also passes on C9
-without exclusions. The review records the C9 digest.
+A revoked caller initially obtains a file. After the fix, AC1 denies it before any read and AC2
+still permits the authorized caller; live suite E5 passes both on C8 with synthetic data and no
+skips. The review records base C7 and the digest for C8. Independent reviewer Ren finds a stale
+cache path: in suite E6 a revoked caller with a warm cache reads a file on C8. After the fix, run
+R9 of E6 on C9 passes all three planned cases with no skips or unauthorized reads, full regression
+passes without exclusions, and the audit links the sanitized report and rerun instructions; the
+audit and review are updated for C9.
 
-In an isolated rehearsal, the team disables exports and restores the previous build.
-Exports stay disabled on that build. The team redeploys C9 and enables exports only
-for isolated test traffic. E6 again denies both revoked requests before any read and
-allows the authorized request. Only then can public access resume. Any failure keeps
-exports closed. Ren reviews C9, verifies the rehearsal report and closes the finding.
+In an isolated rehearsal the team disables exports, restores the previous build, then redeploys
+C9 for test traffic only; E6 again denies both revoked requests before any read and allows the authorized request. Only then can
+public access resume, and any failure keeps exports closed. Ren reviews C9, verifies the
+rehearsal report and closes the finding.
 
-On 2026-12-15 Lee grants a separate non-agent queue written fast-forward authority
-for the export repository’s review branch until 18:00 UTC, revocable by Lee.
-Lee approves C9 at S4 against C7 and the tested C9 tree through a human-only channel.
-The queue verifies Lee’s identity, approval, current grant and successful checks.
-At 15:00 UTC it atomically matches C9, unchanged base C7 and the approved tree,
-then merges C9 by fast-forward and verifies the landed tree. No combination with
-other work is allowed. A moved base or C10 requires fresh approval.
+On 2026-12-15 Lee grants a separate non-agent queue written fast-forward authority for the export
+repository’s review branch until 18:00 UTC, revocable by Lee. Lee approves C9 at S4 against C7 and
+the tested C9 tree through a human-only channel. At 15:00 UTC the queue verifies Lee’s identity,
+approval, grant and checks, atomically matches C9, unchanged base C7 and the approved tree, then
+merges C9 by fast-forward and verifies the landed tree. A moved base or C10 requires fresh approval.
 Jo separately authorizes release of that verified result and checks denials after rollout.
 
 ## 8. Run authorization example
 
-These examples are fictional. On 2026-12-16 Lee writes in the project chat: “Run the merged benchmark at
+This example is fictional. On 2026-12-16 Lee writes in the project chat: “Run the merged benchmark at
 revision B4 on the team account, model M through provider P only, synthetic data only, at most 45 minutes
 and 50,000 tokens a run, 3 attempts and 150 minutes in all, no spend, no residual risks accepted, until
-2026-12-31; stop if the account changes.” The agent records the message's link in a decision record and
-links that record from the profile, adding no terms (LIFECYCLE.md §1, §3). The first attempt fails at
-startup after 4 minutes and 2,000 tokens; both count against the limits. The second completes. The agent
-reports revision B4, usage against each limit and both stops. A fix to the harness becomes revision B5. It
-runs only after its own review and S4, or after Lee names B5 in the chat; the authorization then carries
-over to B5 because the account and limits are unchanged, and the agent records B5 against it.
+2026-12-31; stop if the account changes.” The agent links a decision record holding the message from the
+profile, adding no terms (LIFECYCLE.md §1, §3). A first attempt fails after 4 minutes and 2,000 tokens; both count. The second
+completes, and the agent reports B4, usage against each limit and both stops. A harness fix, B5, runs only
+after its own review and S4 or after Lee names B5; the authorization carries over because the account and
+limits are unchanged, and B5 is recorded against it.
 
 ## License
 
@@ -515,20 +481,6 @@ This document is released into the public domain under CC0 1.0 Universal.
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.0 | 2026-12-13 | Initial release: five adoption steps, the adoption profile template and the agent snippet. |
-| 1.1.0 | 2026-12-13 | Step 4 names DOMAIN-MODELING.md and BEHAVIOR-SCENARIOS.md. |
-| 1.2.0 | 2026-12-13 | Profile slots **Quality defaults** (areas, default targets, reference environment, accessibility standard and level, data obligations, licence policy) and **Agent access**, each with a fallback. The snippet carries `SECURITY.md` §9 rules 1, 3 and 5. |
-| 1.2.1 | 2026-12-13 | The Quality defaults fallback names the kit's nine areas (data integrity and compatibility added in `QUALITY-ATTRIBUTES.md` 1.2.0). |
-| 1.3.0 | 2026-12-13 | Profile slots Spec example checker, Seed-and-reset mechanism, Shared glossary, Scenario runner, Complexity count, Security standard and Data inventory; every slot now says what happens when it is `none` (Kit folder, Optional practices and Release gain fallbacks; Human lead has no default, and an agent with none named stops before S1 and asks); the Evidence home slot says the live suite is not committed and its evidence record is; the start-small table adds `SECURITY.md`, `QUALITY-ATTRIBUTES.md` and `DIAGRAMS.md`. |
-| 1.4.0 | 2026-12-13 | Keyless evidence paths, safe sharing, target forms and S3 timing. |
-| 1.4.1 | 2026-12-13 | Clarify how long keyed and keyless records live. |
-| 1.5.0 | 2026-12-13 | Risk classification and a complete fictional catalogue change. |
-| 1.5.1 | 2026-12-13 | Show separate rulings, identity and order assertions, and the review decision in the catalogue example. |
-| 1.6.0 | 2026-12-13 | Add the project design system, incremental fallback and agent pointer. |
-| 1.7.0 | 2026-12-13 | Apply risk classification and project design rules together in the catalogue example. |
-| 1.7.1 | 2026-12-15 | Give §5 a heading with a portable link target. |
-| 2.0.0 | 2026-12-15 | Add migration, authority and access defaults plus worked Minor and Critical records. |
-| 2.0.1 | 2026-12-15 | Clarify keyless Minor records, trace approval through merge and rehearse safe recovery. |
-| 2.0.2 | 2026-12-15 | Bind merge examples to base and result, separate release and clarify Minor evidence. |
-| 2.0.3 | 2026-12-15 | Identify the tested tree and base explicitly in each fast-forward example. |
-| 2.1.0 | 2026-12-19 | Standing approvals link the human lead's own words and agents never add one; S1 recorded before the build and S4 and standing-approval records kept outside the revision; Approved processors names data classes and never personal data; an agent links a checkable record but adds no grant terms; the snippet's level confirmation yields to a named level; the run example names provider and risks and shows a named new head; the snippet adds quoted Minor intent and the proportionality line; the Minor example quotes its intent; §8 adds a run authorization example. The snippet admits a first-hand relay citing session ID and message ID. The Relay sessions line names the sessions whose relays count; with none, no relay counts. Only the human lead names or changes a relay session, by session ID, in their own typed words; a title is never evidence; one typed turn names a new session. A naming turn binds the session ID the app recorded where it was typed; copies inherit no standing; a new naming ends the previous one unless kept; the snippet checks the app-supplied sender ID. The Relay sessions line lists the transports relays may use; a resume under the same session ID keeps its standing. |
+| 1.0.0–2.0.3 | 2026-12-13 to 2026-12-15 | Edition 2's kit carries the full rows. |
+| 2.1.0 | 2026-12-19 | Standing approvals, Relay sessions and Approved processors slots, each pointing to the human lead's own words; S1 recorded before the build, with S4 and grant records kept outside the revision; the snippet admits first-hand relays, a named level, quoted Minor intent and the proportionality line; the Minor example quotes its intent; §8 adds a run authorization example. |
+| 2.1.1 | 2026-12-19 | Shorter text; no rule changed. |
